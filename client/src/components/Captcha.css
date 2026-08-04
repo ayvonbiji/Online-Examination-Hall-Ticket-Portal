@@ -1,0 +1,27 @@
+.captcha-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.captcha-wrap canvas {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  user-select: none;
+}
+
+.captcha-refresh {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: #fff;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.captcha-refresh:hover {
+  background: #eef4ff;
+}
