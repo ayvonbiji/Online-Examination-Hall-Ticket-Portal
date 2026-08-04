@@ -22,6 +22,7 @@ router.post("/", requireAdmin, (req, res) => {
 
 router.put("/:id", requireAdmin, (req, res) => {
   const { content } = req.body as { content?: string };
+  if (!content) return res.status(400).json({ error: "Instruction content is required." });
   db.prepare("UPDATE instructions SET content = ? WHERE id = ?").run(content, Number(req.params.id));
   res.json({ success: true });
 });

@@ -127,7 +127,7 @@ router.put("/:id", requireAdmin, (req, res) => {
     id
   );
   // Regenerate hall ticket if it doesn't exist yet and exam/centre are set.
-  const updated = db.prepare("SELECT * FROM candidates WHERE id = ?").get(id) as CandidateRow;
+  const updated = db.prepare("SELECT * FROM candidates WHERE id = ?").get(id) as unknown as CandidateRow;
   res.json(updated);
 });
 
