@@ -9,9 +9,15 @@ signature, QR code, barcode) is fetched automatically from the database.
 
 - **Frontend:** React 18 + TypeScript + Vite, React Router, Axios, jsPDF + html2canvas for PDF export
 - **Backend:** Node.js + Express + TypeScript
-- **Database:** SQLite (via `better-sqlite3`)
+- **Database:** SQLite via Node's built-in [`node:sqlite`](https://nodejs.org/api/sqlite.html) module
+  (requires **Node.js >= 22.5.0** — no native compiler/toolchain needed, since the driver ships inside
+  Node itself instead of being built by `npm install`)
 - **Auth:** JWT-based admin authentication (bcrypt password hashing)
 - **QR / Barcode:** `qrcode` and `bwip-js` (pure JS, no native rendering dependencies)
+
+> **Note:** `node:sqlite` is still an experimental Node API, so you'll see an
+> `ExperimentalWarning: SQLite is an experimental feature` line in the console on startup — this is
+> expected and harmless, not an error.
 
 ## Project Structure
 
@@ -71,6 +77,15 @@ cd server && npm start          # serves the API and the built client from one p
 - `hall_tickets` — generated ticket number, QR code data URL, barcode data URL
 - `contact_messages` — messages submitted via the Contact Us page
 - `instructions` — examination instructions shown on the public Instructions page
+
+## Windows Setup Notes
+
+Because the database driver is now Node's built-in `node:sqlite` module, `npm install` in `server/`
+no longer compiles any native code — there's nothing for `node-gyp`/MSBuild/Visual Studio Build
+Tools/Python to do, so the previous `better-sqlite3` build failures on Windows (MSBuild exiting
+with code 1, missing native toolchain, Node ABI mismatches, etc.) no longer apply. Just make sure
+you're on **Node.js 22.5.0 or newer** (check with `node -v`) and run the commands below normally
+from PowerShell, cmd, or a VS Code terminal.
 
 ## Key Flows
 
